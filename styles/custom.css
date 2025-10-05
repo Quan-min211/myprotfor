@@ -20,7 +20,7 @@
   margin: 8vh auto;
   background-color: #ffffff;
   padding: 2rem;
-  color: #212931; /* Text color from main theme */
+  color: #212931;
 }
 .modal-head {
   display: flex;
@@ -55,48 +55,61 @@
   color: #C0392B;
 }
 
-/* Bolder border for main sections */
-#main > .posts {
+/* --- LAYOUT FOR MAIN SECTIONS --- */
+
+/* 1. Single-row layout for Skills, Experience, Projects, etc. */
+#main > section.posts {
     display: block; 
     border-top: solid 4px #eeeeee; 
 }
-#main > .posts > article {
+#main > section.posts > article {
     width: 100%; 
     border-left-width: 0; 
     border-top-width: 0; 
 }
-#main > .posts:first-of-type {
+#main > section.posts:first-of-type {
     border-top: none;
 }
+
+/* 2. Grid layout specifically for #submissions */
+#submissions > .posts {
+    display: flex; /* This enables the grid */
+    flex-wrap: wrap;
+    border-top: solid 2px #eeeeee; /* Match theme's border */
+}
+
+#submissions .posts > article {
+    width: calc(100% / 3);
+}
+
+@media screen and (max-width: 980px) {
+    #submissions .posts > article {
+        width: 50%;
+    }
+}
+
+@media screen and (max-width: 736px) {
+    #submissions .posts > article {
+        width: 100%;
+        border-left-width: 2px !important;
+    }
+}
+
+/* --- STYLING FOR ABOUT SECTION --- */
 
 /* Resize and center featured image */
 #main > .post.featured > a.image.main {
     display: block;
-    max-width: 30% !important;
+    max-width: 70% !important;
     margin-left: auto !important;
     margin-right: auto !important;
     margin-bottom: 2rem !important;
 }
 
-/* --- FIX FOR ABOUT SECTION ALIGNMENT --- */
-/* Align icon and title */
-.box.alt .row h3 {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1rem;
-}
-.box.alt .row h3 .icon {
-    margin-right: 10px;
-}
-/* Align the columns themselves */
-.box.alt .row > div {
-    display: flex;
-    flex-direction: column;
-}
-
+/* Center content in about me rows */
 .box.alt > div {
     text-align: center !important;
 }
 .box.alt > div p {
     text-align: center !important;
-}}
+}
